@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💖 Para Marlene 💖</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #ffb6c1, #ff69b4, #ffd1dc, #fff0f5);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tela { display: none; }
+    .active { display: block; }
+
+    /* Botão coração brilhante */
+    .coracao {
+      font-size: 100px;
+      cursor: pointer;
+      margin-top: 30vh;
+      animation: pulse 1.2s infinite, glow 2s infinite alternate;
+      text-shadow: 0 0 15px #ff4d6d, 0 0 25px #ff99cc, 0 0 35px #ff1493;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff4d6d; }
+      to { text-shadow: 0 0 40px #ff99cc, 0 0 80px #ff1493; }
+    }
+
+    h2 {
+      color: white;
+      font-size: 20px;
+      margin-top: 15px;
+      text-shadow: 0 0 5px #ff4d6d;
+    }
+
+    /* Emojis flutuando */
+    .floating {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Carrossel polaroid */
+    .slideshow {
+      position: relative;
+      margin: 30px auto;
+      width: 90%;
+      max-width: 360px;
+      perspective: 1000px;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: scale(0.9) rotateY(20deg);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      background: white;
+      padding: 10px;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+      z-index: 2;
+    }
+
+    .slide img {
+      width: 100%;
+      border-radius: 15px;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .slide img:hover {
+      transform: scale(1.05) rotate(-1deg);
+    }
+
+    /* Legendas fofas */
+    .caption {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(255,105,180,0.9), rgba(255,182,193,0.9));
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 16px;
+      white-space: nowrap;
+      overflow: hidden;
+      border: 2px solid #fff;
+      text-shadow: 0 0 8px #ff69b4;
+      animation: typing 4s steps(30, end) infinite alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    /* Mensagem final com brilho */
+    .final-msg {
+      font-size: 18px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff4d6d, #ff99cc, #ff4d6d);
+      background-size: 200% auto;
+      color: #fff;
+      animation: shine 3s linear infinite, typing 5s steps(40, end) 1;
+      border: 3px solid #fff;
+    }
+
+    @keyframes shine {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    h1 {
+      font-size: 24px;
+      color: white;
+      text-shadow: 0 0 5px #ff69b4;
+      margin: 20px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela inicial -->
+  <div id="inicio" class="tela active">
+    <div class="coracao" onclick="mostrarDeclaracao()">❤️</div>
+    <h2>Clica em mim, Marlene 💖</h2>
+  </div>
+
+  <!-- Tela da declaração -->
+  <div id="declaracao" class="tela">
+    <h1>💖 Para a Marlene 💖</h1>
+    <div class="slideshow">
+      <div class="slide active">
+        <img src="foto1.jpeg" alt="Marlene 1">
+        <div class="caption">🌸 Seu sorriso ilumina meu mundo 🌸</div>
+      </div>
+      <div class="slide">
+        <img src="foto2.jpeg" alt="Marlene 2">
+        <div class="caption">💖 A cada dia me apaixono mais por você 💖</div>
+      </div>
+      <div class="slide">
+        <img src="foto3.jpeg" alt="Marlene 3">
+        <div class="caption">✨ Você é única, especial e insubstituível ✨</div>
+      </div>
+      <!-- Slide surpresa final -->
+      <div class="slide">
+        <img src="foto3.jpeg" alt="Marlene especial">
+        <div class="caption final-msg">💍 Marlene, quero passar minha vida ao teu lado ❤️</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Música romântica -->
+  <audio id="musica" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/14/audio_31d8e6f3d4.mp3?filename=hopeful-love-story-romantic-piano-sentimental-and-soft-334364.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function mostrarDeclaracao() {
+      document.getElementById("inicio").classList.remove("active");
+      document.getElementById("declaracao").classList.add("active");
+      document.getElementById("musica").play();
+
+      // Emojis flutuando
+      setInterval(() => {
+        let emojis = ["❤️","💖","✨","💕","🌸","💫"];
+        let elem = document.createElement("div");
+        elem.classList.add("floating");
+        elem.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        elem.style.left = Math.random() * window.innerWidth + "px";
+        elem.style.fontSize = (Math.random() * 20 + 20) + "px";
+        elem.style.animationDuration = (Math.random()*4 + 4) + "s";
+        document.body.appendChild(elem);
+        setTimeout(() => elem.remove(), 6000);
+      }, 500);
+
+      // Slideshow
+      let slides = document.querySelectorAll(".slide");
+      let index = 0;
+      setInterval(() => {
+        slides[index].classList.remove("active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("active");
+      }, 5000);
+    }
+  </script>
+</body>
+</html>
